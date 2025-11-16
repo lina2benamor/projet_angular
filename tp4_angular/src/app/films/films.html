@@ -1,0 +1,34 @@
+<div class="container">
+  <h1>Films</h1>
+  
+  @if (!Tfilms || Tfilms.length === 0) {
+    <div class="no-films">
+      <p>No films available.</p>
+    </div>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Year</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (film of Tfilms; track film.id) {
+          <tr>
+            <td>{{ film.id }}</td>
+            <td>{{ film.title }}</td>
+            <td>{{ film.anneapp }}</td>
+            <td>{{ film.description }}</td>
+            <td>
+              <button (click)="deleteFilm(film.id)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
